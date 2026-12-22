@@ -1,0 +1,617 @@
+estilos.css
+
+
+
+/* =========================================
+   ESTILOS GENERALES
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #101820;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+main {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 25px;
+    flex: 1;
+}
+
+
+/* =========================================
+   CABECERA
+   ========================================= */
+
+.cabecera {
+    background-color: #192630;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #a6ef38;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a6ef38;
+    text-shadow: 0 0 15px rgba(166, 239, 56, 0.3);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #a6ef38;
+}
+
+
+/* =========================================
+   PORTADA
+   ========================================= */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: radial-gradient(
+        ellipse at center,
+        #263c29,
+        #101820 75%
+    );
+}
+
+.hero span {
+    color: #00b5cc;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #a6ef38;
+    margin: 20px 0;
+    text-shadow: 0 0 25px rgba(166, 239, 56, 0.2);
+}
+
+.hero p {
+    color: #a1b5c5;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FORMULARIO DE FILTROS
+   ========================================= */
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+    background-color: #192630;
+    padding: 20px;
+    border-radius: 12px;
+    align-items: center;
+}
+
+.filtros input,
+.filtros select {
+    background-color: #101820;
+    color: white;
+    border: 1px solid #40535f;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 0;
+}
+
+.filtros input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filtros input::placeholder {
+    color: #a1b5c5;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+    outline: none;
+    border-color: #a6ef38;
+}
+
+.filtros button {
+    background-color: #a6ef38;
+    color: #101820;
+    font-weight: bold;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filtros button:hover {
+    background-color: #c4ff68;
+}
+
+.limpiar {
+    color: #a1b5c5;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.limpiar:hover {
+    color: #a6ef38;
+}
+
+
+/* =========================================
+   ENCABEZADO DE RESULTADOS
+   ========================================= */
+
+.encabezado-resultados {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.encabezado-resultados h2 {
+    color: #ffffff;
+    font-size: 25px;
+}
+
+.encabezado-resultados span {
+    color: #a1b5c5;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   CONTENEDOR DE TARJETAS
+   ========================================= */
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* =========================================
+   TARJETAS DE PERSONAJES
+   ========================================= */
+
+.tarjeta {
+    background-color: #192630;
+    border: 1px solid #30434f;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: #a6ef38;
+    box-shadow: 0 0 25px rgba(166, 239, 56, 0.15);
+}
+
+.imagen-personaje {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.contenido {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.contenido h2 {
+    font-size: 25px;
+    color: white;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   ESTADO DEL PERSONAJE
+   ========================================= */
+
+.estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.indicador {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    background-color: currentColor;
+    flex-shrink: 0;
+}
+
+.vivo {
+    color: #a6ef38;
+}
+
+.muerto {
+    color: #ff6262;
+}
+
+.desconocido {
+    color: #a1b5c5;
+}
+
+
+/* =========================================
+   DATOS DE LA TARJETA
+   ========================================= */
+
+.dato {
+    margin-bottom: 18px;
+}
+
+.dato span {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #a1b5c5;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.dato p {
+    font-size: 16px;
+    color: white;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.boton {
+    display: block;
+    background-color: #a6ef38;
+    color: #101820;
+    text-align: center;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: auto;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: #c4ff68;
+}
+
+
+/* =========================================
+   PAGINACIÓN
+   ========================================= */
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 40px 0 15px;
+}
+
+.paginacion a {
+    background-color: #192630;
+    color: white;
+    min-width: 42px;
+    padding: 12px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid #30434f;
+}
+
+.paginacion a:hover,
+.paginacion .activa {
+    background-color: #a6ef38;
+    color: #101820;
+    border-color: #a6ef38;
+}
+
+
+/* =========================================
+   VISTA DE DETALLE
+   ========================================= */
+
+.pagina-detalle {
+    max-width: 1150px;
+}
+
+.volver {
+    display: inline-block;
+    color: #a6ef38;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.volver:hover {
+    color: #00b5cc;
+}
+
+.ficha-personaje {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    background-color: #192630;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #30434f;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.foto-detalle {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #a6ef38;
+    box-shadow: 0 0 25px rgba(166, 239, 56, 0.15);
+}
+
+.identificador {
+    color: #00b5cc;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.informacion-personaje h1 {
+    font-size: 45px;
+    color: #a6ef38;
+    margin: 15px 0;
+}
+
+.informacion-personaje .estado {
+    font-size: 18px;
+}
+
+.caracteristicas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    border-top: 1px solid #40535f;
+    padding-top: 25px;
+}
+
+.caracteristica {
+    background-color: #101820;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.caracteristica span {
+    display: block;
+    color: #a1b5c5;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.caracteristica strong {
+    color: white;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   ORIGEN Y LOCALIZACIÓN
+   ========================================= */
+
+.localizaciones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.localizacion {
+    background-color: #192630;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 4px solid #a6ef38;
+}
+
+.localizacion .icono {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.localizacion span {
+    color: #a1b5c5;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.localizacion h2 {
+    color: white;
+    font-size: 24px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   EPISODIOS
+   ========================================= */
+
+.seccion-episodios {
+    margin-bottom: 30px;
+}
+
+.seccion-episodios > h2 {
+    font-size: 28px;
+    color: #a6ef38;
+    margin-bottom: 25px;
+}
+
+.contenedor-episodios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.episodio {
+    background-color: #192630;
+    border: 1px solid #30434f;
+    padding: 22px;
+    border-radius: 10px;
+    transition: border-color 0.3s;
+}
+
+.episodio:hover {
+    border-color: #00b5cc;
+}
+
+.episodio span {
+    color: #a6ef38;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.episodio h3 {
+    color: white;
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.episodio p {
+    color: #a1b5c5;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+
+footer {
+    background-color: #192630;
+    color: #a1b5c5;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #30434f;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   DISEÑO RESPONSIVE
+   ========================================= */
+
+@media (max-width: 950px) {
+
+    .contenedor,
+    .contenedor-episodios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ficha-personaje {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-detalle {
+        max-width: 450px;
+        margin: auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cabecera {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .contenedor,
+    .contenedor-episodios,
+    .localizaciones {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .encabezado-resultados {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .informacion-personaje h1 {
+        font-size: 32px;
+    }
+
+    .ficha-personaje {
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .caracteristicas {
+        gap: 10px;
+    }
+
+    .caracteristica {
+        padding: 12px;
+    }
+
+}
